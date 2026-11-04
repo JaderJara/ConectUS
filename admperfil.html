@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - ConectUS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/perfil.css">
+</head>
+<body>
+    <div class="background-image">
+        <header>
+            <!-- Sección del Logo y Slogan -->
+            <div class="logo">
+                <div class="logo-content" onclick="toggleDropdown()">
+                    <img src="img/escudo.png" alt="Logo ConectUS" class="logo-img">
+                    <span class="logo-text">ConectUS</span>
+                </div>
+                <div class="slogan">Conectando lectores, inspirando mentes</div>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="manual-usuario.html" class="dropdown-item">Manual de usuario</a>
+                    <a href="creadores.html" class="dropdown-item">Creadores</a>
+                    <a href="img/mapa de procesos (1).png" class="dropdown-item">Mapa</a>
+                </div>
+            </div>
+
+            <!-- Navegación Principal Corregida -->
+            <nav class="nav-menu" id="nav-menu">
+                <a href="adm.html" class="nav-link">Inicio</a>
+                <a href="admNovedades.html" class="nav-link">Novedades</a>
+                <a href="admCatalogo.html" class="nav-link">Catálogo</a>
+
+                <!-- MENÚ DESPLEGABLE: GESTIÓN -->
+                <div class="dropdown">
+                    <a href="#" class="nav-link" onclick="toggleManagementDropdown(event)">Gestión</a>
+                    <div class="reservations-dropdown" id="managementDropdown">
+                        <a href="admReservas.html" class="dropdown-item">Reservas</a>
+                        <a href="admLibros.html" class="dropdown-item">Libros</a>
+                        <a href="admDonaciones.html" class="dropdown-item">Donaciones</a>
+                        <a href="admUsuarios.html" class="dropdown-item">Usuarios</a>
+                    </div>
+                </div>
+
+                <!-- ENLACE PERFIL -->
+                <a href="perfil.html" class="nav-link profile-link">
+                    <svg class="profile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M12 12c-3.3 0-6 2.7-6 6v2h12v-2c0-3.3-2.7-6-6-6z"/>
+                    </svg>
+                    Perfil
+                </a>
+            </nav>
+
+            <!-- Botón para Menú Móvil -->
+            <button class="menu-toggle" aria-label="Alternar menú" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <main class="profile-container">
+            <section class="profile-section" aria-label="Sección de Perfil">
+                <h2>¡Tu Perfil!</h2>
+                <div class="profile-card">
+                    <img src="img/avatar-default.png" alt="Foto de Perfil" class="profile-pic" id="profile-pic" onerror="this.src='https://via.placeholder.com/100';">
+                    <div class="profile-info">
+                        <h3 id="profile-name">usuario</h3>
+                    </div>
+                    <button class="edit-btn" aria-label="Editar perfil" onclick="showEditForm()">¡Editar Perfil!</button>
+                </div>
+            </section>
+
+            <section class="info-section" aria-label="Sección de Información del usuario">
+                <h3>Información</h3>
+                <div class="info-container">
+                    <div class="info-card">
+                        <span class="info-label">Nombre Completo:</span>
+                        <p id="student-name">usuario</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Correo Electrónico:</span>
+                        <p id="student-email">usuario@ejemplo.com</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Grado:</span>
+                        <p id="student-grade">No especificado</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Tipo de Usuario:</span>
+                        <p id="user-type">usuario</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Formulario para Editar Perfil -->
+            <div class="form-container" id="edit-profile-form" style="display: none;">
+                <div class="form-box">
+                    <a href="#" class="back-arrow" onclick="hideEditForm()">← Volver</a>
+                    <h3>Editar Perfil</h3>
+                    <form id="profile-form" enctype="multipart/form-data">
+                        <label for="edit-name">Nombre Completo:</label>
+                        <input type="text" id="edit-name" name="edit-name" required placeholder="Escribe tu nombre completo" pattern="[A-Za-z\s]+" title="Solo letras y espacios" value="Nombre completo">
+                        
+                        <label for="edit-email">Correo Electrónico:</label>
+                        <input type="email" id="edit-email" name="edit-email" required placeholder="Tu correo personal" value="usuario@ejemplo.com">
+                        
+                        <label for="edit-grade">Grado:</label>
+                        <input type="text" id="edit-grade" name="edit-grade" required placeholder="Tu grado" pattern="[A-Za-z\s0-9]+" title="Solo letras, números y espacios" value="No especificado">
+                        
+                        <label for="edit-user-type">Tipo de Usuario:</label>
+                        <select id="edit-user-type" name="edit-user-type" required>
+                            <option value="student" selected>usuario</option>
+                            <option value="administrator">Administrador</option>
+                        </select>
+                        
+                        <label for="edit-pic">Foto de Perfil:</label>
+                        <input type="file" id="edit-pic" name="edit-pic" accept="image/*" onchange="previewImage(event)">
+                        
+                        <button type="submit" class="submit-btn">Guardar Cambios</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Botón de cerrar sesión -->
+            <button class="logout-btn" aria-label="Cerrar sesión" onclick="logout()">¡Cerrar Sesión!</button>
+        </main>
+    </div>
+
+    <script>
+        // Dropdown del logo
+        function toggleDropdown() {
+            const dropdown = document.getElementById('dropdownMenu');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Menú móvil
+        function toggleMobileMenu() {
+            const nav = document.getElementById('nav-menu');
+            nav.classList.toggle('active');
+            const menuToggle = document.querySelector('.menu-toggle');
+            menuToggle.classList.toggle('active');
+        }
+
+        // Dropdown de Gestión
+        function toggleManagementDropdown(event) {
+            event.preventDefault();
+            const dropdown = document.getElementById('managementDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Mostrar el formulario de edición
+        function showEditForm() {
+            document.getElementById('edit-profile-form').style.display = 'flex';
+        }
+
+        // Ocultar el formulario de edición
+        function hideEditForm() {
+            document.getElementById('edit-profile-form').style.display = 'none';
+        }
+
+        // Previsualizar la imagen seleccionada
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('profile-pic');
+                output.src = reader.result;
+            };
+            if (event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+
+        // Manejar el envío del formulario
+        document.getElementById('profile-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = document.getElementById('edit-name').value;
+            const email = document.getElementById('edit-email').value;
+            const grade = document.getElementById('edit-grade').value;
+            const userType = document.getElementById('edit-user-type').value;
+
+            // Actualizar la información en la interfaz
+            document.getElementById('profile-name').textContent = name;
+            document.getElementById('student-name').textContent = name;
+            document.getElementById('student-email').textContent = email;
+            document.getElementById('student-grade').textContent = grade;
+            document.getElementById('user-type').textContent = userType === 'student' ? 'usuario' : 'Administrador';
+
+            hideEditForm();
+
+            const formData = new FormData(this);
+            fetch('/update-profile', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Perfil actualizado con éxito');
+                } else {
+                    alert('Error al actualizar el perfil');
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+
+        // Función para cerrar sesión
+        function logout() {
+            localStorage.clear();
+            fetch('/logout', {
+                method: 'POST',
+                credentials: 'same-origin'
+            })
+            .then(response => response.json())
+            .then(data => {
+                window.location.href = 'seccion.html';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                window.location.href = 'seccion.html';
+            });
+        }
+    </script>
+</body>
+</html>
